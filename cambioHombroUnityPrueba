@@ -1,0 +1,46 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class MenuPausa : MonoBehaviour
+{
+
+    public float _sensibilidadPausa = 0;
+
+
+    void Start()
+    {
+
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        //Cursor.visible = false;
+
+        if (Input.GetKeyDown("escape"))
+        {
+
+            Cursor.lockState = CursorLockMode.None;
+            //Cursor.visible = true;
+            Time.timeScale = 0;
+        }
+
+    }
+    private void OnGUI()
+    {
+        //Press this button to lock the Cursor
+        if (GUI.Button(new Rect(0, 0, 100, 50), "Lock Cursor"))
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+        }
+        //Press this button to confine the Cursor within the screen
+        if (GUI.Button(new Rect(125, 0, 100, 50), "Confine Cursor"))
+        {
+            Cursor.lockState = CursorLockMode.Confined;
+        }
+    }
+    
+    
+}
